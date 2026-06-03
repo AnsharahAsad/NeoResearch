@@ -15,6 +15,12 @@ The system allows users to:
 
 ---
 
+## 🎥 Demo Video
+
+**Demo:** https://drive.google.com/file/d/1VguN_TrEvn1HawsyDUIXSgtTy_EASOlS/view?usp=sharing
+
+---
+
 # Problem Statement
 
 Modern research papers are becoming increasingly long and complex, often ranging from 20 to 100+ pages.
