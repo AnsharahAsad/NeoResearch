@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoResearch AI Assistant</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <p class="eyebrow">AI Research Assistant</p>
+                <h1>NeoResearch</h1>
+                <p class="subtitle">
+                    Multi-agent PDF research assistant with RAG, semantic search,
+                    grounded answers, citations, and intelligent summarization.
+                </p>
+            </div>
+
+            <!-- ================= PDF UPLOAD ================= -->
+            <section class="panel">
+                <h2>Upload Research Paper</h2>
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept="application/pdf,.pdf"
+                    style="display: none;"
+                />
+
+                <div
+                    class="upload-zone"
+                    id="uploadZone"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Click or drag a PDF to upload"
+                >
+                    <div class="upload-icon">↑</div>
+                    <div>
+                        <p><strong>Drag & drop</strong> your PDF here</p>
+                        <span>or click to browse</span>
+                    </div>
+                </div>
+
+                <div id="uploadStatus" class="status-indicator">
+                    No document uploaded yet.
+                </div>
+            </section>
+
+            <!-- ================= SUMMARY ================= -->
+            <section class="panel">
+                <div class="panel-title-row">
+                    <h2>Core Insights</h2>
+                    <button id="summarizeBtn" class="secondary-btn" disabled>
+                        Summarize
+                    </button>
+                </div>
+                <div id="summaryOutput" class="summary-box muted">
+                    Upload a research paper to generate AI-powered insights and summary.
+                </div>
+            </section>
+
+            <!-- ================= RESEARCH NOTES ================= -->
+            <section class="panel">
+                <div class="panel-title-row">
+                    <h2>Research Notes</h2>
+                    <button id="notesBtn" class="secondary-btn" disabled>
+                        Generate
+                    </button>
+                </div>
+                <div id="notesOutput" class="notes-box muted">
+                    Generate structured notes from the uploaded paper.
+                </div>
+            </section>
+
+        </aside>
+
+        <!-- ================= MAIN CHAT ================= -->
+        <main class="chat-area">
+
+            <header class="chat-header">
+                <div>
+                    <p class="eyebrow">Document Chat</p>
+                    <h2>Ask questions from your uploaded paper</h2>
+                </div>
+                <div id="agentStatus" class="agent-status hidden">
+                    <span class="pulse"></span>
+                    <span id="agentStatusText">Idle</span>
+                </div>
+            </header>
+
+            <!-- ================= CHAT HISTORY ================= -->
+            <section class="chat-history" id="chatHistory" aria-live="polite">
+                <div class="msg ai">
+                    Welcome! Upload a research paper PDF to begin semantic analysis,
+                    RAG-based Q&amp;A, summaries, and citation-aware responses.
+                </div>
+            </section>
+
+            <!-- ================= CHAT INPUT ================= -->
+            <footer class="chat-input-container">
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask about methodology, datasets, findings, limitations..."
+                    disabled
+                />
+                <button id="sendBtn" class="send-btn" disabled aria-label="Send Question">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13"></path>
+                        <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+                    </svg>
+                </button>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: research_assistant_postgres
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-research_assistant}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-research_password}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-research_assistant}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  research-assistant:
+    build: .
+    container_name: ai_research_assistant
+    restart: unless-stopped
+
+    working_dir: /app/backend
+
+    command: uvicorn app:app --host 0.0.0.0 --port 8000
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    environment:
+      PYTHONPATH: /app/backend
+      FAISS_INDEX_PATH: /app/backend/faiss_index
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-research_password}@postgres:5432/${POSTGRES_DB:-research_assistant}
+
+    volumes:
+      - faiss_index_data:/app/backend/faiss_index
+      - ./frontend:/app/frontend
+
+volumes:
+  postgres_data:
+  faiss_index_data:

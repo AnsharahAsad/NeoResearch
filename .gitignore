@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# FAISS generated index
+faiss_index/
+*.faiss
+*.pkl
+
+# Docker/Postgres local data
+postgres_data/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
