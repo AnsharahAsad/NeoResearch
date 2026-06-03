@@ -290,16 +290,11 @@ docker ps
 
 Running locally is significantly faster because Docker image rebuilds are avoided.
 
+
 ## Start PostgreSQL Container Only
 
 ```powershell
 docker compose up -d postgres
-```
-
-## Move to Backend
-
-```powershell
-cd backend
 ```
 
 ## Create Virtual Environment
@@ -320,12 +315,10 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Update DATABASE_URL
+## Move to Backend
 
-Use localhost and port 5433:
-
-```env
-DATABASE_URL=postgresql+psycopg2://postgres:your_password@localhost:5433/research_assistant
+```powershell
+cd backend
 ```
 
 ## Run Backend
