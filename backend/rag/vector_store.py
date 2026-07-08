@@ -118,39 +118,6 @@ def expand_query(query: str) -> List[str]:
 
     q_lower = query.lower()
 
-    academic_expansions = {
-        "four waves": [
-            "four waves statistical neural pre-trained large language models",
-            "statistical language models neural language models pre-trained language models large language models",
-            "language models categorized into four waves",
-        ],
-        "scaling laws": [
-            "scaling laws model size data performance",
-            "scaling laws predict large language model performance",
-            "scaling laws training billions parameters massive text data",
-        ],
-        "nlms": [
-            "neural language models data sparsity embeddings",
-            "early neural language models solve data sparsity",
-        ],
-        "self-attention": [
-            "self-attention transformer attention score words sentence document",
-            "transformer architecture self-attention compute attention score",
-        ],
-        "gpt-1": [
-            "GPT-1 GPT-2 difference generative pre-training",
-            "GPT-1 GPT-2 decoder-only transformer",
-        ],
-        "gpt-2": [
-            "GPT-2 GPT-1 difference WebText zero-shot",
-            "GPT-1 GPT-2 decoder-only transformer",
-        ],
-    }
-
-    for key, values in academic_expansions.items():
-        if key in q_lower:
-            expansions.extend(values)
-
     expansions.extend(
         [
             f"definition of {query}",
