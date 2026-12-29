@@ -17,7 +17,7 @@ The system allows users to:
 
 ## 🎥 Demo Video
 
-**Demo:** https://drive.google.com/file/d/1VguN_TrEvn1HawsyDUIXSgtTy_EASOlS/view?usp=sharing
+**Demo:** https://drive.google.com/drive/folders/1KzT7r48ckk-cCp5fWRKoVyFqDxrOxkeO?usp=sharing
 
 ---
 
